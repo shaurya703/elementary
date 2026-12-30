@@ -227,9 +227,8 @@ class Config:
             "disable_elementary_logo_print", False
         )
 
-        self.quiet_logs = self._first_not_none(
-            quiet_logs, config.get("quiet_logs"), False
-        )
+        # --quiet-logs is a flag: when it is not passed it is False, not None.
+        self.quiet_logs = quiet_logs or config.get("quiet_logs", False)
 
         self.ssl_ca_bundle = self._first_not_none(
             ssl_ca_bundle,

@@ -32,8 +32,9 @@ def common_options(cmd: str):
         func = click.option(
             "--target-path",
             type=str,
-            default=Config.DEFAULT_TARGET_PATH,
-            help="Absolute target path for saving edr files such as logs and reports",
+            default=None,
+            help="Absolute target path for saving edr files such as logs and reports. "
+            "Defaults to 'target-path' in config.yml, or ./edr_target.",
         )(func)
         func = click.option(
             "--disable-samples",
@@ -219,8 +220,9 @@ def get_cli_properties() -> dict:
 @click.option(
     "--group-alerts-threshold",
     type=int,
-    default=Config.DEFAULT_GROUP_ALERTS_THRESHOLD,
-    help="The threshold for all alerts in a single message.",
+    default=None,
+    help="The threshold for all alerts in a single message. "
+    f"(default is {Config.DEFAULT_GROUP_ALERTS_THRESHOLD})",
 )
 @click.option(
     "--timezone",
@@ -297,8 +299,9 @@ def get_cli_properties() -> dict:
     "--maximum-columns-in-alert-samples",
     "-mc",
     type=int,
-    default=4,
-    help="Maximum number of columns to display as a table in alert samples. Above this, the output is shown as raw JSON.",
+    default=None,
+    help="Maximum number of columns to display as a table in alert samples. Above this, the output is shown as raw JSON. "
+    "(default is 4)",
 )
 @click.pass_context
 def monitor(
